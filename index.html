@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Best</title>
 <link rel="stylesheet" href="style.css?v=40">
+<style>
+/* New category names replace only the corresponding labels in the artwork. */
+.menu-wrapper { container-type: inline-size; }
+.menu-label {
+    position: absolute;
+    left: 38.8%;
+    height: 2.3%;
+    padding-left: .9%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: "Times New Roman", Times, serif;
+    font-size: min(3.33vw, 16.65px);
+    font-size: 3.33cqw;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .16cqw;
+    color: #64694b;
+    background: #f4ebe2;
+    box-shadow: 0 0 2px 1px #f4ebe2;
+}
+.menu-label.healthy { top: 62.43%; width: 35%; }
+.menu-label.drinks { top: 69.93%; width: 21%; }
+</style>
 </head>
 
 <body>
@@ -19,8 +46,10 @@
         <a href="gallery.html?cat=coffee&v=30" class="hotspot coffee"></a>
         <a href="gallery.html?cat=summer" class="hotspot summer"></a>
         <a href="gallery.html?cat=snack" class="hotspot snack"></a>
-        <a href="gallery.html?cat=icecream" class="hotspot icecream"></a>
-        <a href="gallery.html?cat=cocktails" class="hotspot cocktails"></a>
+        <span class="menu-label healthy" aria-hidden="true">HEALTHY &amp; FRESH</span>
+        <a href="gallery.html?cat=icecream" class="hotspot icecream" aria-label="Healthy &amp; Fresh"></a>
+        <span class="menu-label drinks" aria-hidden="true">DRINKS</span>
+        <a href="gallery.html?cat=cocktails" class="hotspot cocktails" aria-label="Drinks"></a>
         <a href="gallery.html?cat=combo" class="hotspot combo"></a>
         <a href="gallery.html?cat=beer" class="hotspot beer"></a>
         <a href="gallery.html?cat=alcohol" class="hotspot alcohol"></a>
