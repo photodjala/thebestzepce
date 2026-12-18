@@ -15,60 +15,42 @@
 
 <script>
 const params = new URLSearchParams(window.location.search);
-const cat = params.get('cat');
+const aliases = { coffe: 'coffee', summer: 'winter', icecream: 'healthy', cocktails: 'drinks' };
+const requested = params.get('cat');
+const cat = aliases[requested] || requested;
+const gallery = document.getElementById('gallery');
 
 const images = {
-  summer: [
-    'images/summer/SUMMER-MENU-1.jpg',
-    'images/summer/SUMMER-MENU-2.jpg',
-    'images/summer/SUMMER-MENU-3.jpg'
+  coffee: [
+    'images/coffee/COFFE-TIME-1.jpg',
+    'images/coffee/COFFE-TIME-2.jpg'
   ],
-
-coffee: [
-  'images/coffee/COFFE-TIME-1.jpg',
-  'images/coffee/COFFE-TIME-2.jpg'
-],
-
-coffe: [
-  'images/coffee/COFFE-TIME-1.jpg',
-  'images/coffee/COFFE-TIME-2.jpg'
-],
-
-  snack: [
-    'images/snack sweet/SNACK-SWEET.jpg'
+  winter: [
+    'images/winter/WINTER-MENU-1.jpg',
+    'images/winter/WINTER-MENU-2.jpg'
   ],
-
-  icecream: [
-    'images/icecream/ICE-CREAM.jpg'
+  snack: ['images/snack/SNACK-SWEET.jpg'],
+  healthy: [
+    'images/healthy/HEALTHY-FRESH.jpg',
+    'images/healthy/HOMEMADE.jpg'
   ],
-
-  cocktails: [
-    'images/cocktails/COCKTAILS-1 - Copy.jpg',
-    'images/cocktails/COCKTAILS-2 - Copy.jpg',
-    'images/cocktails/COCKTAILS-3 - Copy.jpg'
-  ],
-
-  combo: [
-    'images/combo/COMBO.jpg'
-  ],
-
-  beer: [
-    'images/beer/PIVO-I-VINO.jpg'
-  ],
-
+  drinks: ['images/drinks/DRINKS.jpg'],
+  combo: ['images/combo/COMBO.jpg'],
+  beer: ['images/beer/PIVO-I-VINO.jpg'],
   alcohol: [
     'images/alcohol/ALKOHOLNA-PICA.jpg',
     'images/alcohol/BOCE.jpg'
   ]
 };
+const titles = { coffee: 'Coffee Time', winter: 'Winter Menu', snack: 'Snack & Sweet', healthy: 'Healthy & Fresh', drinks: 'Drinks', combo: 'Combo', beer: 'Beer & Wine', alcohol: 'Alcohol' };
 
-if (images[cat]) {
+if (Object.prototype.hasOwnProperty.call(images, cat)) {
   images[cat].forEach(path => {
     const img = document.createElement('img');
 
-    img.src = path + '?v=30';
+    img.src = path + '?v=42';
     img.className = 'menuimg';
-    img.alt = cat;
+    img.alt = titles[cat];
 
     img.onerror = () => {
       const errorText = document.createElement('p');
