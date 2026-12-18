@@ -5,6 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Best</title>
 <link rel="stylesheet" href="style.css?v=30">
+<style>
+/* Price correction for the last hot-chocolate item on the first Coffee Time page. */
+.coffee-price-wrap {
+  position: relative;
+  container-type: inline-size;
+  margin-bottom: 16px;
+}
+.coffee-price-wrap .menuimg { margin-bottom: 0; }
+.coffee-price-correction {
+  position: absolute;
+  left: 82.55%;
+  top: 86.24%;
+  width: 5.25%;
+  height: 1.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 min(2.15vw, 15.05px)/1 Arial, sans-serif;
+  font-size: 2.15cqw;
+  color: #a98559;
+  background: #f3e2d4;
+  box-shadow: 0 0 1px 0.5px #f3e2d4;
+  pointer-events: none;
+}
+</style>
 </head>
 
 <body>
@@ -60,7 +85,18 @@ if (Object.prototype.hasOwnProperty.call(images, cat)) {
       gallery.appendChild(errorText);
     };
 
-    gallery.appendChild(img);
+    if (path === 'images/coffee/COFFE-TIME-1.jpg') {
+      const wrap = document.createElement('div');
+      wrap.className = 'coffee-price-wrap';
+      const price = document.createElement('span');
+      price.className = 'coffee-price-correction';
+      price.textContent = '3.50';
+      price.setAttribute('aria-label', 'Topla čokolada crna/bijela s okusom: 3.50 KM');
+      wrap.append(img, price);
+      gallery.appendChild(wrap);
+    } else {
+      gallery.appendChild(img);
+    }
   });
 } else {
   gallery.innerHTML = '<p style="text-align:center;">Nema pronađenih slika za ovu kategoriju.</p>';
